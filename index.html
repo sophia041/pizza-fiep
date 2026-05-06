@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PizzaFiep</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- MENU -->
+    <header class="header">
+            <h1 class="logo">Pizza Fiep</h1>
+        <div class="menu-toggle" id="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div> 
+        <nav class="menu" id="menu"> 
+            <a href="#">Home</a>
+            <a href="#">Cardápio</a>
+            <a href="#">Sobre</a>
+            <a href="#">Contato</a>
+        </nav>
+    </header>
+    <div class="overlay-menu" id="overlay"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="overlay">
+            <div class="hero-text">
+                <h2>A melhor indústria<br>de pizza do<br>Brasil</h2>
+                <button>Peça Agora</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="diferenciais">
+        <h2>Nossos diferenciais</h2>
+        <div class="cards"> <!-- Abre aqui -->
+            <div class="card">
+                <img src="./tomate.png" alt="tomate">
+                <p>Ingredientes Frescos</p>
+            </div>
+            <div class="card">
+                <img src="./fogo.png" alt="Fogueira">
+                <p>Forno a Lenha</p>
+            </div>
+            <div class="card">
+                <img src="./queijo.png" alt="Queijo">
+                <p>Mussarela Artesanal</p>
+            </div>
+            <div class="card">
+                <img src="./relampago.png" alt="relampago">
+                <p>Entrega rápida</p>
+            </div>
+        </div> <!-- fecha aqui-->
+    </section>
+
+    <section class="cardapio">
+        <h2>Cardápio</h2>
+        <div class="lista">
+            <ul data-title="🍕 Tradicional ">
+                <!-- PARA COLOCAR EMOJI WINDOWS + . + nome do emoji -->
+                 <li>Calabresa</li>
+                <li>Frango com Catupiry</li>
+                <li>Portuguesa</li>
+                <li>Marguerita</li>
+                <li>4 Queijos</li>
+                <li>Bacon</li>
+                <li>Napolitana</li>
+                <li>Bolonhesa</li>
+            </ul>
+            <ul data-title="🔥 Especial">
+                <li>Camarão com Catupiry</li>
+                <li>Carne seca com Cream Cheese</li>
+                <li>Filé Mignon com Cheddar</li>
+                <li>Stogonnof de Frango ou Carne</li>
+                <li>Picanha</li>
+                <li>5 queijos</li>
+                <li>6 queijos</li>
+            </ul>
+            <ul data-title="🍫 Doce">
+                <li>Chocolate</li>
+                <li>Prestígio</li>
+                <li>Romeu e Julieta</li>
+                <li>Banana com Canela</li>
+                <li>Banana Nevada</li>
+            </ul>
+        </div>
+    </section>
+
+   <section class="sobre">
+    <h2>Sobre Nós</h2>
+
+    <div class="sobre-container">
+        <div class="sobre-img">
+            <img src="download.jpg" >
+        </div>
+
+        <div class="sobre-texto">
+            <p>
+                Na Pizza FIEP, acreditamos que boas histórias começam ao redor de uma mesa. Nosso espaço nasceu com a ideia de unir pessoas, sabores e momentos especiais em um ambiente acolhedor, inspirado nas tradicionais pizzarias italianas.
+            </p>
+
+            <p>
+                Tudo começa com ingredientes selecionados, massa preparada com cuidado e o aroma irresistível que sai do forno a lenha. Cada pizza é feita com dedicação, respeitando a tradição, mas também trazendo um toque de criatividade que torna cada experiência única.
+            </p>
+
+            <p>
+                Mais do que servir pizzas, queremos criar memórias. Seja em um encontro entre amigos, uma pausa depois de um dia de trabalho ou uma comemoração especial, a Pizza FIEP é um lugar para compartilhar, conversar e aproveitar o melhor da boa comida.
+            </p>
+        </div>
+    </div>
+</section>
+   <section class="contato">
+    <h2>Entre em Contato</h2>
+
+    <div class="contato-container">
+        
+        <div class="mapa">
+            <iframe 
+            src="https://www.google.com/maps?q=Rua+Paula+Gomes,+270,+São+Francisco&output=embed"
+            width="100%"
+            height="300"
+            style="border:0;">
+            </iframe>
+        </div>
+
+        <div class="formulario">
+            <form id="formContato">
+
+    <div class="linha">
+        <input type="text" id="nome" placeholder="Nome" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <textarea id="mensagem" placeholder="Escreva sua mensagem aqui" required></textarea>
+    </div>
+
+    
+
+    <button type="submit">Enviar</button>
+
+</form>
+        </div>
+
+    </div>
+</section>
+    <footer>
+        <div>
+            <p>&copy;Sophia Oliveira </p>
+        </div>
+        <div>
+            <p>(41)9999-9999</p>
+            <p>R.Paula Gomes, 270, São Francisco </p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        //configuração do javascript do formulário
+        document.getElementById("formContato").addEventListener("submit", function(e) { e.preventDefault();
+            let nome = document.getElementById("nome").value;
+            let email = document.getElementById("email").value;
+            let mensagem = document.getElementById("mensagem").value;
+            let texto = `Olá! Meu nome é ${nome}%0AEmail: ${email}%0AMensagem: ${mensagem}`;
+             let numero = "554199999999"; 
+             let url = `https://wa.me/${numero}?text=${texto}`;
+              window.open(url, "_blank");
+              });
+    </script>
+</body>
+</html>
